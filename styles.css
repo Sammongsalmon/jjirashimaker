@@ -271,18 +271,18 @@ input[type="range"]:disabled { opacity: .42; cursor: not-allowed; }
 /* 10. 숫자 조절 ------------------------------------------------------------ */
 .numeric-field, .static-numeric-field { display: grid; gap: 4px; min-width: 0; container-type: inline-size; }
 label.numeric-enhanced-label { display: block; }
-.numeric-inline-row { display: grid; grid-template-columns: minmax(0, 1fr) 32px 62px 32px 32px; align-items: center; gap: 4px; }
+.numeric-inline-row { --step: 32px; --num: 62px; display: grid; grid-template-columns: minmax(0, 1fr) var(--step) var(--num) var(--step) var(--step); align-items: center; gap: 4px; }
 .numeric-inline-label { overflow: hidden; color: var(--text-2); font-size: 12.5px; font-weight: 650; white-space: nowrap; text-overflow: ellipsis; }
-.step-button, .numeric-reset-button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--line); border-radius: var(--r-full); background: var(--surface); color: var(--text-2); font-size: 16px; font-weight: 700; line-height: 1; }
+.step-button, .numeric-reset-button { display: grid; place-items: center; width: var(--step, 32px); height: var(--step, 32px); padding: 0; border: 1px solid var(--line); border-radius: var(--r-full); background: var(--surface); color: var(--text-2); font-size: 16px; font-weight: 700; line-height: 1; }
 .step-button:hover:not(:disabled), .numeric-reset-button:hover:not(:disabled) { border-color: var(--text-2); color: var(--text); }
 .numeric-reset-button { border-color: transparent; color: var(--muted); font-size: 15px; }
 .numeric-reset-button:disabled { opacity: .3; }
-input.numeric-direct-input { min-height: 32px; height: 32px; padding: 0 4px; border-radius: var(--r-sm); font-size: 13px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+input.numeric-direct-input { min-height: var(--step, 32px); height: var(--step, 32px); padding: 0 4px; border-radius: var(--r-sm); font-size: 13px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
 .numeric-range-input { display: block; }
 .uniform-scale-field { grid-column: 1 / -1; }
 /* 좁은 칸에서는 이름을 윗줄로 올려 숫자 칸이 이름을 가리지 않게 */
 @container (max-width: 250px) {
-  .numeric-inline-row { grid-template-columns: 32px minmax(0, 1fr) 32px 28px; row-gap: 6px; }
+  .numeric-inline-row { grid-template-columns: var(--step) minmax(0, 1fr) var(--step) var(--step); row-gap: 6px; }
   .numeric-inline-label { grid-column: 1 / -1; }
 }
 
@@ -496,3 +496,71 @@ textarea.text-input { min-height: 58px; font-size: 15px; font-weight: 600; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 @media (max-width: 759px) { .toast { bottom: calc(var(--tabbar-h) + 20px + env(safe-area-inset-bottom)); } }
 :root[data-theme="dark"] .toast { background: #eceef1; color: #111; }
+
+/* 휴대폰: 손가락으로 누를 크기는 지키되 전체를 한 단계 촘촘하게 */
+@media (max-width: 759px) {
+  :root { --ctl: 34px; }
+  body { font-size: 13px; }
+  .app { grid-template-rows: auto clamp(140px, var(--preview-h), 72dvh) 14px minmax(0, 1fr) auto; }
+  .topbar { min-height: 46px; padding: 4px 6px 4px 8px; }
+  .brand-mark { width: 28px; height: 28px; border-radius: 8px; font-size: 16px; box-shadow: 1.5px 1.5px 0 #111; }
+  .top-actions .ib { width: 34px; height: 34px; }
+  .ib .icon { width: 19px; height: 19px; }
+  .top-actions .btn { min-height: 32px; padding: 0 10px; font-size: 12.5px; }
+  .workspace-bar { padding: 4px 6px; }
+  .preview-zoom .ib.sm { width: 28px; height: 28px; }
+  .zoom-readout { min-width: 56px; height: 28px; font-size: 12px; }
+  .chip-toggle, .preview-background-button { min-height: 30px; padding: 0 10px; font-size: 12px; }
+  .chip-toggle .icon, .zoom-readout .icon { width: 15px; height: 15px; }
+  .preview-mode-icon { width: 15px; height: 15px; }
+  .tool-tab { min-height: 50px; gap: 2px; font-size: 10.5px; }
+  .tool-tab .icon { width: 40px; height: 24px; padding: 2px 10px; }
+  .pane-scroll { padding: 12px 10px 18px; }
+  .pane-head { min-height: 44px; padding: 4px 8px 4px 12px; }
+  .tool-pane.active { gap: 14px; }
+  .pane-head h2, .section-heading h2 { font-size: 15px; }
+  .section-heading p, .pane-note { font-size: 12px; }
+  .group-title { font-size: 12.5px; }
+  .btn, .button { padding: 0 12px; font-size: 12.5px; }
+  .btn .icon, .button .icon { width: 16px; height: 16px; }
+  .btn.small, .small-button { min-height: 30px; padding: 0 10px; font-size: 12px; }
+  label, .field-label { font-size: 12px; }
+  input[type="text"], input[type="number"], input[type="search"], input:not([type]), select { font-size: 13px; border-radius: 10px; }
+  .segmented-control, .multi-toggle, .toggle-row { gap: 5px; }
+  .segmented-control button, .multi-toggle button { min-height: 32px; padding: 0 10px; font-size: 12px; }
+  .toggle-row label, .palette-check-pill { min-height: 30px; padding: 0 10px; gap: 5px; font-size: 12px; }
+  input[type="checkbox"] { width: 15px; height: 15px; }
+  .numeric-inline-row { --step: 28px; --num: 54px; }
+  .numeric-inline-label { font-size: 12px; }
+  input.numeric-direct-input { font-size: 12.5px; }
+  input[type="range"] { height: 22px; }
+  input[type="range"]::-webkit-slider-thumb { width: 18px; height: 18px; margin-top: -6px; }
+  .compact-palette-editor, .editor-card { gap: 10px; padding: 12px; border-radius: 14px; }
+  .compact-palette-strip { gap: 6px; }
+  .compact-palette-color { padding: 4px 4px 4px 8px; border-radius: 10px; }
+  .compact-palette-label { font-size: 11.5px; }
+  .compact-color-chip .color-trigger { width: 30px; height: 30px; min-height: 30px; }
+  .compact-color-chip .color-swatch { width: 24px; height: 24px; border-radius: 5px; }
+  .compact-color-chip .color-popover { top: 78px; }
+  .palette-enable-inline .segmented-control button { min-height: 30px; }
+  .palette-shuffle-button { min-height: 32px; font-size: 12px; }
+  .color-trigger { min-height: 38px; }
+  .color-swatch { width: 28px; height: 28px; }
+  .text-list { gap: 8px; }
+  .text-card { border-radius: 14px; }
+  .text-card-head { gap: 6px; padding: 6px 8px 8px; }
+  .text-card-actions .ib.sm { width: 30px; height: 30px; }
+  .drag-grip b { min-width: 24px; height: 24px; font-size: 11.5px; }
+  textarea.text-input { min-height: 46px; padding: 8px 10px; font-size: 14px; }
+  .inline-text-controls { gap: 12px; padding: 12px 10px; }
+  .text-settings-tab { min-height: 30px; padding: 0 10px; font-size: 12px; }
+  .template-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .template-meta { padding: 6px 8px 8px; }
+  .template-meta strong { font-size: 12.5px; }
+  .tile { min-height: 60px; gap: 4px; font-size: 11.5px; }
+  .tile .icon { width: 22px; height: 22px; }
+  .element-buttons { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .region-chip { min-height: 30px; padding: 0 10px 0 8px; font-size: 12px; }
+  .field-grid { gap: 10px; align-items: start; }
+}
+
