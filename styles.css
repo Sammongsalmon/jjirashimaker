@@ -1,19 +1,19 @@
 /* V17_LOCAL_FONTS_START */
 @font-face { font-family:"PretendardVariable"; src:url("assets/fonts/PretendardVariable.woff2") format("woff2"); font-style:normal; font-weight:100 900; font-display:swap; }
-@font-face { font-family:"KoPubBatang"; src:url("assets/fonts/KoPubBatang-Light.otf") format("opentype"), url("assets/fonts/KoPubBatang-Light.ttf") format("truetype"); font-style:normal; font-weight:300; font-display:swap; }
-@font-face { font-family:"KoPubBatang"; src:url("assets/fonts/KoPubBatang-Medium.otf") format("opentype"), url("assets/fonts/KoPubBatang-Medium.ttf") format("truetype"); font-style:normal; font-weight:500; font-display:swap; }
-@font-face { font-family:"KoPubBatang"; src:url("assets/fonts/KoPubBatang-Bold.otf") format("opentype"), url("assets/fonts/KoPubBatang-Bold.ttf") format("truetype"); font-style:normal; font-weight:700; font-display:swap; }
-@font-face { font-family:"KoPubDotum"; src:url("assets/fonts/KoPubDotum-Light.otf") format("opentype"), url("assets/fonts/KoPubDotum-Light.ttf") format("truetype"); font-style:normal; font-weight:300; font-display:swap; }
-@font-face { font-family:"KoPubDotum"; src:url("assets/fonts/KoPubDotum-Medium.otf") format("opentype"), url("assets/fonts/KoPubDotum-Medium.ttf") format("truetype"); font-style:normal; font-weight:500; font-display:swap; }
-@font-face { font-family:"KoPubDotum"; src:url("assets/fonts/KoPubDotum-Bold.otf") format("opentype"), url("assets/fonts/KoPubDotum-Bold.ttf") format("truetype"); font-style:normal; font-weight:700; font-display:swap; }
-@font-face { font-family:"ChosunSm"; src:url("assets/fonts/ChosunSm.ttf") format("truetype"), url("assets/fonts/ChosunSm.otf") format("opentype"); font-display:swap; }
-@font-face { font-family:"ChosunKm"; src:url("assets/fonts/ChosunKm.ttf") format("truetype"), url("assets/fonts/ChosunKm.otf") format("opentype"); font-display:swap; }
-@font-face { font-family:"ChosunKg"; src:url("assets/fonts/ChosunKg.ttf") format("truetype"), url("assets/fonts/ChosunKg.otf") format("opentype"); font-display:swap; }
-@font-face { font-family:"ChosunSg"; src:url("assets/fonts/ChosunSg.ttf") format("truetype"), url("assets/fonts/ChosunSg.otf") format("opentype"); font-display:swap; }
-@font-face { font-family:"ChosunBg"; src:url("assets/fonts/ChosunBg.ttf") format("truetype"), url("assets/fonts/ChosunBg.otf") format("opentype"); font-display:swap; }
-@font-face { font-family:"ChosunGu"; src:url("assets/fonts/ChosunGu.ttf") format("truetype"), url("assets/fonts/ChosunGu.otf") format("opentype"); font-display:swap; }
-@font-face { font-family:"ChosunLo"; src:url("assets/fonts/ChosunLo.ttf") format("truetype"), url("assets/fonts/ChosunLo.otf") format("opentype"); font-display:swap; }
-@font-face { font-family:"ChosunGs"; src:url("assets/fonts/ChosunGs.ttf") format("truetype"), url("assets/fonts/ChosunGs.otf") format("opentype"); font-display:swap; }
+@font-face { font-family:"KoPubBatang"; src:url("assets/fonts/KoPubBatang-Light.otf") format("opentype"); font-style:normal; font-weight:300; font-display:swap; }
+@font-face { font-family:"KoPubBatang"; src:url("assets/fonts/KoPubBatang-Medium.otf") format("opentype"); font-style:normal; font-weight:500; font-display:swap; }
+@font-face { font-family:"KoPubBatang"; src:url("assets/fonts/KoPubBatang-Bold.otf") format("opentype"); font-style:normal; font-weight:700; font-display:swap; }
+@font-face { font-family:"KoPubDotum"; src:url("assets/fonts/KoPubDotum-Light.otf") format("opentype"); font-style:normal; font-weight:300; font-display:swap; }
+@font-face { font-family:"KoPubDotum"; src:url("assets/fonts/KoPubDotum-Medium.otf") format("opentype"); font-style:normal; font-weight:500; font-display:swap; }
+@font-face { font-family:"KoPubDotum"; src:url("assets/fonts/KoPubDotum-Bold.otf") format("opentype"); font-style:normal; font-weight:700; font-display:swap; }
+@font-face { font-family:"ChosunSm"; src:url("assets/fonts/ChosunSm.ttf") format("truetype"); font-display:swap; }
+@font-face { font-family:"ChosunKm"; src:url("assets/fonts/ChosunKm.ttf") format("truetype"); font-display:swap; }
+@font-face { font-family:"ChosunKg"; src:url("assets/fonts/ChosunKg.ttf") format("truetype"); font-display:swap; }
+@font-face { font-family:"ChosunSg"; src:url("assets/fonts/ChosunSg.ttf") format("truetype"); font-display:swap; }
+@font-face { font-family:"ChosunBg"; src:url("assets/fonts/ChosunBg.ttf") format("truetype"); font-display:swap; }
+@font-face { font-family:"ChosunGu"; src:url("assets/fonts/ChosunGu.ttf") format("truetype"); font-display:swap; }
+@font-face { font-family:"ChosunLo"; src:url("assets/fonts/ChosunLo.ttf") format("truetype"); font-display:swap; }
+@font-face { font-family:"ChosunGs"; src:url("assets/fonts/ChosunGs.ttf") format("truetype"); font-display:swap; }
 /* V17_LOCAL_FONTS_END */
 
 :root {
@@ -2052,6 +2052,7 @@ h2{font-size:16px}.control-title{font-size:11px}.selected-element-head strong{fo
 .compact-palette-editor {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   margin: 0 0 14px;
   padding: 10px;
@@ -2991,7 +2992,7 @@ body[data-theme="light"] .preview-background-options button.active {
 .palette-option-row .palette-enable-inline {
   grid-template-columns: auto minmax(104px, 112px);
 }
-.palette-option-row .palette-shuffle-button { width: auto; min-width: 118px; }
+.palette-option-row .palette-shuffle-button { grid-column: auto; width: auto; min-width: 118px; }
 body[data-theme="light"] .palette-check-pill { background: #fff; color: #2f3437; }
 
 @media (max-width: 1080px) {
@@ -3189,3 +3190,31 @@ body[data-theme="light"] button.quick-swatch:focus-visible {
   isolation: isolate;
 }
 .quick-swatch.palette-role-swatch::after { z-index: -1; }
+
+/* v28: narrow screens keep theme and reset in the header as icon buttons */
+@media (max-width: 900px) {
+  .top-actions .button-ghost.theme-toggle,
+  .top-actions .button-ghost.danger-reset-button {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    min-width: 38px;
+    padding-inline: 0;
+  }
+  .top-actions .danger-reset-button span { display: none; }
+  .top-actions .theme-toggle .theme-icon { display: block; }
+  .top-actions .history-button,
+  .top-actions .danger-reset-button { font-size: 17px; line-height: 1; }
+  .brand h1 { white-space: nowrap; }
+}
+@media (max-width: 600px) {
+  .topbar { gap: 8px; }
+  .brand { gap: 8px; min-width: 0; }
+  .brand h1 { font-size: 18px; }
+}
+@media (max-width: 380px) {
+  .brand h1 { font-size: 17px; }
+  .top-actions .button-ghost.theme-toggle,
+  .top-actions .button-ghost.danger-reset-button,
+  .history-button { width: 34px; min-width: 34px; }
+}
