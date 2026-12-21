@@ -3692,7 +3692,7 @@
     if(textHit){
       const text=state.texts.find((item)=>item.id===textHit.id);if(!text)return;
       const already=state.selectedTextId===text.id;
-      transformTarget=null;state.selectedTextId=text.id;state.selectedElementId=null;state.selectedRegionId=null;renderTextList({bringSelectedTextIntoView:true});updateElementControls();updateRegionControls();queueRender();
+      transformTarget=null;state.selectedTextId=text.id;state.selectedElementId=null;state.selectedRegionId=null;if(isCompactLayout()&&$("app")?.dataset.tab!=="text")openToolTab("text");renderTextList({bringSelectedTextIntoView:true});updateElementControls();updateRegionControls();queueRender();
       pointerState={type:"textBundle",id:text.id,sourceRegionId:text.regionId,pointerId:event.pointerId,start:point,moved:false,longPressFired:false};
       if(already)armLongPress("text",text.id,event,point);
       beginHistoryInteraction();try{canvas.setPointerCapture(event.pointerId);}catch{}event.preventDefault();event.stopImmediatePropagation();return;
@@ -4742,11 +4742,11 @@
         queueRender();
       });
       const actions=document.createElement("div");actions.className="text-card-actions";
-      const actionDefs=[["↑","위로",()=>moveTextInList(text.id,-1)],["↓","아래로",()=>moveTextInList(text.id,1)],["×","삭제",null]];
+      const actionDefs=[["up","위로",()=>moveTextInList(text.id,-1)],["down","아래로",()=>moveTextInList(text.id,1)],["trash","삭제",null]];
       actionDefs.forEach(([icon,title,handler])=>{
         const item=document.createElement("span");item.className="text-card-action";
         const name=document.createElement("span");name.className="text-card-action-label";name.textContent=title;
-        const button=document.createElement("button");button.className="small-button";button.type="button";button.textContent=icon;button.title=title;button.setAttribute("aria-label",title);
+        const button=document.createElement("button");button.className=`ib sm${title==="삭제"?" danger":""}`;button.type="button";button.innerHTML=iconMarkup(icon);button.title=title;button.setAttribute("aria-label",title);
         if(title==="삭제")button.addEventListener("click",()=>{
           if(state.texts.length===1)return toast("문장은 하나 이상 필요합니다.");
           openDeleteConfirm(button,()=>{const listIndex=state.texts.indexOf(text);state.texts=state.texts.filter((item)=>item.id!==text.id);state.selectedTextId=state.texts[Math.max(0,listIndex-1)]?.id||null;normalizeTextOrders();renderTextList();queueRender();markHistoryDirty(true);});
@@ -4768,8 +4768,8 @@
       },"compact");
       const resetManual=document.createElement("button");
       resetManual.type="button";
-      resetManual.className="button button-ghost text-manual-reset";
-      resetManual.textContent="↺ 수동 조정 초기화";
+      resetManual.className="btn small text-manual-reset";
+      resetManual.innerHTML=`${iconMarkup("reset")}수동 조정 초기화`;
       resetManual.disabled=!isTextManualProtected(text);
       resetManual.addEventListener("click",()=>{
         resetTextManualAdjustments(text,{restyle:true});
@@ -4935,7 +4935,7 @@
       let activeTab=textEditorTabs.get(text.id)||"spacing";
       if(!tabDefs.some((item)=>item.key===activeTab))activeTab="spacing";
       const activateTab=(key)=>{activeTab=key;textEditorTabs.set(text.id,key);tabNav.querySelectorAll("button").forEach((button)=>button.classList.toggle("active",button.dataset.tab===key));tabPanels.querySelectorAll(".text-settings-tab-panel").forEach((panel)=>panel.hidden=panel.dataset.tab!==key);tabHelp.textContent=tabDefs.find((item)=>item.key===key)?.description||"";};
-      tabDefs.forEach(({key,label})=>{const button=document.createElement("button");button.type="button";button.className="text-settings-tab";button.dataset.tab=key;button.textContent=label;button.addEventListener("click",()=>activateTab(key));tabNav.append(button);});
+      tabDefs.forEach(({key,label})=>{const button=document.createElement("button");button.type="button";button.className="text-settings-tab";button.dataset.tab=key;button.innerHTML=`${iconMarkup({spacing:"spacing",symbol:"star",effect:"layers",color:"drop",rangeColor:"highlight",rangeUnicode:"star",rangeBackground:"band"}[key]||"text")}<span></span>`;button.lastElementChild.textContent=label;button.addEventListener("click",()=>activateTab(key));tabNav.append(button);});
       tabShell.append(tabNav,tabHelp,tabPanels);controls.append(tabShell);activateTab(activeTab);
 
       card.append(controls);list.append(card);
@@ -5127,7 +5127,7 @@
     let scale=clamp(Number(state.previewZoom)||1,.2,3);
     if(state.previewFit){
       const availableW=Math.max(120,stage.clientWidth-padding);
-      const maxH=Math.max(200,Math.min(window.innerHeight*.68,stage.clientHeight||window.innerHeight*.62)-padding);
+      const maxH=Math.max(80,(stage.clientHeight||window.innerHeight*.5)-padding);
       scale=Math.min(1,availableW/canvas.width,maxH/canvas.height);
       if(!Number.isFinite(scale)||scale<=0)scale=.5;
       state.previewZoom=scale;
@@ -5197,7 +5197,7 @@
     if(themeButton){
       const icon=themeButton.querySelector(".theme-icon");
       const nextLabel=state.theme==="light"?"다크 모드로 전환":"화이트 모드로 전환";
-      if(icon)icon.textContent=state.theme==="light"?"☾":"☀";
+      icon?.querySelector("use")?.setAttribute("href",state.theme==="light"?"#i-moon":"#i-sun");
       themeButton.title=nextLabel;
       themeButton.setAttribute("aria-label",nextLabel);
     }
@@ -5215,10 +5215,134 @@
   }
 
   function openToolTab(name){
-    state.activeTool=name;
     const tab=document.querySelector(`.tool-tab[data-tool-tab="${name}"]`);if(!tab)return;
-    document.querySelectorAll(".tool-tab").forEach((item)=>item.classList.toggle("active",item===tab));
+    const app=$("app");
+    if(app)app.dataset.tab=name;
+    if(name==="text"){
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected","true");
+      return;
+    }
+    state.activeTool=name;
+    document.querySelectorAll(".tool-tab").forEach((item)=>{
+      const active=item===tab;
+      item.classList.toggle("active",active);
+      item.setAttribute("aria-selected",String(active));
+    });
     document.querySelectorAll(".tool-pane").forEach((pane)=>pane.classList.toggle("active",pane.dataset.toolPane===name));
+  }
+
+  /* 좁은 화면(문장 칸이 탭으로 들어가는 배치)인지 */
+  function isCompactLayout(){
+    return window.matchMedia("(max-width: 1199px)").matches;
+  }
+
+  function iconMarkup(name){
+    return `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+  }
+
+  /* 칸 크기 손잡이: PC(문장 폭·설정 폭)와 휴대폰(미리보기 높이)을 따로 저장 */
+  const LAYOUT_STORAGE_KEY="jjirasi-layout-v1";
+  const SPLIT_SPECS={
+    text:{scope:"pc",key:"textW",cssVar:"--text-w",axis:"x",sign:1,min:260,max:(app)=>Math.min(560,app.clientWidth*.34)},
+    tools:{scope:"pc",key:"toolsW",cssVar:"--tools-w",axis:"x",sign:-1,min:320,max:(app)=>Math.min(720,app.clientWidth*(isCompactLayout()?.58:.46))},
+    preview:{scope:"mobile",key:"previewH",cssVar:"--preview-h",axis:"y",sign:1,min:140,max:()=>window.innerHeight*.72}
+  };
+
+  function readLayoutPrefs(){
+    try{
+      const parsed=JSON.parse(localStorage.getItem(LAYOUT_STORAGE_KEY)||"{}");
+      return {pc:{...(parsed.pc||{})},mobile:{...(parsed.mobile||{})}};
+    }catch{
+      return {pc:{},mobile:{}};
+    }
+  }
+
+  function writeLayoutPrefs(prefs){
+    try{localStorage.setItem(LAYOUT_STORAGE_KEY,JSON.stringify(prefs));}catch{}
+  }
+
+  function applyLayoutPrefs(){
+    const app=$("app");if(!app)return;
+    const prefs=readLayoutPrefs();
+    Object.values(SPLIT_SPECS).forEach((spec)=>{
+      const value=Number(prefs[spec.scope][spec.key]);
+      if(Number.isFinite(value)&&value>0)app.style.setProperty(spec.cssVar,`${Math.round(value)}px`);
+      else app.style.removeProperty(spec.cssVar);
+    });
+  }
+
+  function currentSplitSize(name){
+    const target=name==="text"?document.querySelector(".sentence-panel"):name==="tools"?document.querySelector(".toolbox"):$("canvasStage")?.closest(".workspace");
+    const rect=target?.getBoundingClientRect();
+    if(!rect)return 0;
+    return SPLIT_SPECS[name].axis==="x"?rect.width:rect.height;
+  }
+
+  function setSplitSize(name,size,{save=true}={}){
+    const app=$("app"),spec=SPLIT_SPECS[name];if(!app||!spec)return;
+    const value=Math.round(clamp(size,spec.min,Math.max(spec.min,spec.max(app))));
+    app.style.setProperty(spec.cssVar,`${value}px`);
+    document.querySelector(`.split[data-split="${name}"]`)?.setAttribute("aria-valuenow",String(value));
+    if(save){
+      const prefs=readLayoutPrefs();
+      prefs[spec.scope][spec.key]=value;
+      writeLayoutPrefs(prefs);
+    }
+    if(state.previewFit)updatePreviewZoom();
+  }
+
+  function resetSplitSize(name){
+    const app=$("app"),spec=SPLIT_SPECS[name];if(!app||!spec)return;
+    const prefs=readLayoutPrefs();
+    delete prefs[spec.scope][spec.key];
+    writeLayoutPrefs(prefs);
+    app.style.removeProperty(spec.cssVar);
+    if(state.previewFit)updatePreviewZoom();
+    toast("칸 크기를 기본값으로 되돌렸습니다.");
+  }
+
+  function bindSplitHandles(){
+    applyLayoutPrefs();
+    document.querySelectorAll(".split[data-split]").forEach((handle)=>{
+      const name=handle.dataset.split,spec=SPLIT_SPECS[name];if(!spec)return;
+      handle.title="끌어서 크기 조절 · 두 번 눌러 기본값";
+      let drag=null;
+      handle.addEventListener("pointerdown",(event)=>{
+        if(event.button!==0)return;
+        drag={pointerId:event.pointerId,start:spec.axis==="x"?event.clientX:event.clientY,size:currentSplitSize(name)};
+        try{handle.setPointerCapture(event.pointerId);}catch{}
+        handle.classList.add("dragging");
+        document.body.classList.add("resizing");
+        document.body.classList.toggle("resizing-y",spec.axis==="y");
+        event.preventDefault();
+      });
+      handle.addEventListener("pointermove",(event)=>{
+        if(!drag||event.pointerId!==drag.pointerId)return;
+        const delta=(spec.axis==="x"?event.clientX:event.clientY)-drag.start;
+        setSplitSize(name,drag.size+delta*spec.sign,{save:false});
+      });
+      const finish=(event)=>{
+        if(!drag||event.pointerId!==drag.pointerId)return;
+        drag=null;
+        handle.classList.remove("dragging");
+        document.body.classList.remove("resizing","resizing-y");
+        setSplitSize(name,currentSplitSize(name));
+      };
+      handle.addEventListener("pointerup",finish);
+      handle.addEventListener("pointercancel",finish);
+      handle.addEventListener("dblclick",()=>resetSplitSize(name));
+      handle.addEventListener("keydown",(event)=>{
+        const step=event.shiftKey?64:16;
+        const grow=spec.axis==="x"?(spec.sign>0?"ArrowRight":"ArrowLeft"):"ArrowDown";
+        const shrink=spec.axis==="x"?(spec.sign>0?"ArrowLeft":"ArrowRight"):"ArrowUp";
+        if(event.key===grow)setSplitSize(name,currentSplitSize(name)+step);
+        else if(event.key===shrink)setSplitSize(name,currentSplitSize(name)-step);
+        else if(event.key==="Enter"||event.key==="Home")resetSplitSize(name);
+        else return;
+        event.preventDefault();
+      });
+    });
   }
 
   /* ============================================================
@@ -5637,12 +5761,20 @@
       const menu=$("previewBackgroundMenu");
       if(menu&&!menu.contains(event.target))setPreviewBackgroundMenuOpen(false);
     });
-    document.addEventListener("keydown",(event)=>{if(event.key==="Escape")setPreviewBackgroundMenuOpen(false);});
+    document.addEventListener("keydown",(event)=>{if(event.key==="Escape"){setPreviewBackgroundMenuOpen(false);closeColorFields();}});
     $("paletteShuffleBtn")?.addEventListener("click",shufflePaletteRoles);
     $("zoomOutBtn")?.addEventListener("click",()=>{state.previewFit=false;state.previewZoom=clamp((Number(state.previewZoom)||1)-.1,.2,3);updatePreviewZoom();});
     $("zoomInBtn")?.addEventListener("click",()=>{state.previewFit=false;state.previewZoom=clamp((Number(state.previewZoom)||1)+.1,.2,3);updatePreviewZoom();});
     $("zoomFitBtn")?.addEventListener("click",()=>{state.previewFit=true;updatePreviewZoom();});
     window.addEventListener("resize",()=>{if(state.previewFit)updatePreviewZoom();});
+    if("ResizeObserver" in window&&$("canvasStage")){
+      let stageFrame=0;
+      new ResizeObserver(()=>{
+        cancelAnimationFrame(stageFrame);
+        stageFrame=requestAnimationFrame(()=>{if(state.previewFit)updatePreviewZoom();});
+      }).observe($("canvasStage"));
+    }
+    bindSplitHandles();
 
     bindSegmented("paletteSecondaryEnabled",(value)=>{state.palette.secondaryEnabled=value==="on";syncPaletteControls();applyPaletteRefresh();});
     $("paletteUseBackground")?.addEventListener("change",()=>{state.palette.useBackground=$("paletteUseBackground").checked;syncPaletteControls();applyPaletteRefresh();});
