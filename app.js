@@ -5238,7 +5238,7 @@
   }
 
   function iconMarkup(name){
-    return `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+    return `<svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   }
 
   /* 칸 크기 손잡이: PC(문장 폭·설정 폭)와 휴대폰(미리보기 높이)을 따로 저장 */

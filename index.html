@@ -7,10 +7,17 @@
   <meta name="description" content="문구만 넣으면 찌라시·스티커 굿즈 레이아웃을 자동으로 맞춰 주는 웹 편집기" />
   <title>찌라시 메이커</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css" />
+  <script>
+    /* 배포할 때마다 숫자를 올리면 브라우저가 예전 styles.css·app.js를 다시 쓰지 않습니다.
+       앱(file://)에서는 붙이지 않습니다. */
+    window.JJIRASI_ASSET_VERSION = "29";
+    window.JJIRASI_ASSET_QUERY = /^https?:$/.test(location.protocol) ? "?v=" + window.JJIRASI_ASSET_VERSION : "";
+    document.write('<link rel="stylesheet" href="styles.css' + window.JJIRASI_ASSET_QUERY + '" />');
+  </script>
+  <noscript><link rel="stylesheet" href="styles.css" /></noscript>
 </head>
 <body data-theme="light">
-  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+  <svg class="icon-sprite" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
     <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
     <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"/></symbol>
@@ -67,22 +74,22 @@
         <small id="canvasSizeLabel"></small>
       </div>
       <div class="top-actions">
-        <button id="undoBtn" class="ib" type="button" disabled title="실행취소 (Ctrl/Cmd+Z)" aria-label="실행취소"><svg class="icon"><use href="#i-undo"/></svg></button>
-        <button id="redoBtn" class="ib" type="button" disabled title="재실행 (Ctrl/Cmd+Shift+Z)" aria-label="재실행"><svg class="icon"><use href="#i-redo"/></svg></button>
-        <button id="themeToggleBtn" class="ib theme-toggle" type="button" title="다크 모드로 전환" aria-label="다크 모드로 전환"><svg class="icon theme-icon"><use href="#i-moon"/></svg></button>
-        <button id="resetBtn" class="ib danger-reset-button" type="button" title="전체 작업 초기화" aria-label="전체 초기화"><svg class="icon"><use href="#i-reset"/></svg></button>
+        <button id="undoBtn" class="ib" type="button" disabled title="실행취소 (Ctrl/Cmd+Z)" aria-label="실행취소"><svg class="icon" width="20" height="20"><use href="#i-undo"/></svg></button>
+        <button id="redoBtn" class="ib" type="button" disabled title="재실행 (Ctrl/Cmd+Shift+Z)" aria-label="재실행"><svg class="icon" width="20" height="20"><use href="#i-redo"/></svg></button>
+        <button id="themeToggleBtn" class="ib theme-toggle" type="button" title="다크 모드로 전환" aria-label="다크 모드로 전환"><svg class="icon theme-icon" width="20" height="20"><use href="#i-moon"/></svg></button>
+        <button id="resetBtn" class="ib danger-reset-button" type="button" title="전체 작업 초기화" aria-label="전체 초기화"><svg class="icon" width="20" height="20"><use href="#i-reset"/></svg></button>
         <span class="top-divider" aria-hidden="true"></span>
-        <button id="exportPngBtn" class="btn" type="button" title="PNG로 저장"><svg class="icon"><use href="#i-download"/></svg>PNG</button>
-        <button id="exportJpgBtn" class="btn primary" type="button" title="JPG로 저장"><svg class="icon"><use href="#i-download"/></svg>JPG</button>
+        <button id="exportPngBtn" class="btn" type="button" title="PNG로 저장"><svg class="icon" width="20" height="20"><use href="#i-download"/></svg>PNG</button>
+        <button id="exportJpgBtn" class="btn primary" type="button" title="JPG로 저장"><svg class="icon" width="20" height="20"><use href="#i-download"/></svg>JPG</button>
       </div>
     </header>
 
     <section class="sentence-panel pane" aria-label="문장 편집">
       <div class="pane-head">
-        <h2><svg class="icon"><use href="#i-text"/></svg>문장</h2>
+        <h2><svg class="icon" width="20" height="20"><use href="#i-text"/></svg>문장</h2>
         <div class="pane-head-actions">
-          <button id="autoArrangeBtn" class="btn small" type="button" title="문장을 역할에 맞는 영역으로 다시 배치"><svg class="icon"><use href="#i-wand"/></svg>자동 배치</button>
-          <button id="addTextBtn" class="btn small primary" type="button"><svg class="icon"><use href="#i-plus"/></svg>문장</button>
+          <button id="autoArrangeBtn" class="btn small" type="button" title="문장을 역할에 맞는 영역으로 다시 배치"><svg class="icon" width="20" height="20"><use href="#i-wand"/></svg>자동 배치</button>
+          <button id="addTextBtn" class="btn small primary" type="button"><svg class="icon" width="20" height="20"><use href="#i-plus"/></svg>문장</button>
         </div>
       </div>
       <div class="pane-scroll">
@@ -96,11 +103,11 @@
     <section class="workspace" aria-label="미리보기">
       <div class="workspace-bar">
         <div class="preview-zoom" role="group" aria-label="미리보기 확대/축소">
-          <button id="zoomOutBtn" class="ib sm" type="button" title="축소" aria-label="축소"><svg class="icon"><use href="#i-minus"/></svg></button>
-          <button id="zoomFitBtn" class="zoom-readout" type="button" title="화면에 맞춤"><svg class="icon"><use href="#i-fit"/></svg><span id="zoomValue">맞춤</span></button>
-          <button id="zoomInBtn" class="ib sm" type="button" title="확대" aria-label="확대"><svg class="icon"><use href="#i-plus"/></svg></button>
+          <button id="zoomOutBtn" class="ib sm" type="button" title="축소" aria-label="축소"><svg class="icon" width="20" height="20"><use href="#i-minus"/></svg></button>
+          <button id="zoomFitBtn" class="zoom-readout" type="button" title="화면에 맞춤"><svg class="icon" width="20" height="20"><use href="#i-fit"/></svg><span id="zoomValue">맞춤</span></button>
+          <button id="zoomInBtn" class="ib sm" type="button" title="확대" aria-label="확대"><svg class="icon" width="20" height="20"><use href="#i-plus"/></svg></button>
         </div>
-        <label class="chip-toggle region-view-toggle" title="영역 안내선 보기"><input id="showRegions" type="checkbox" /><svg class="icon"><use href="#i-eye"/></svg><span>영역</span></label>
+        <label class="chip-toggle region-view-toggle" title="영역 안내선 보기"><input id="showRegions" type="checkbox" /><svg class="icon" width="20" height="20"><use href="#i-eye"/></svg><span>영역</span></label>
         <div id="previewBackgroundMenu" class="preview-background-menu">
           <button id="previewBackgroundButton" class="preview-background-button" type="button" aria-haspopup="menu" aria-expanded="false" title="미리보기 바탕">
             <span id="previewBackgroundIcon" class="preview-mode-icon" data-mode="black" aria-hidden="true"></span>
@@ -126,19 +133,19 @@
     <div class="split split-x" data-split="tools" role="separator" aria-orientation="vertical" aria-label="설정 칸 폭 조절" tabindex="0"></div>
 
     <nav class="tool-tabs" role="tablist" aria-label="편집 도구">
-      <button class="tool-tab tool-tab-text" data-tool-tab="text" role="tab" type="button"><svg class="icon"><use href="#i-text"/></svg><span>문장</span></button>
-      <button class="tool-tab active" data-tool-tab="templates" role="tab" type="button"><svg class="icon"><use href="#i-template"/></svg><span>템플릿</span></button>
-      <button class="tool-tab" data-tool-tab="regions" role="tab" type="button"><svg class="icon"><use href="#i-regions"/></svg><span>영역</span></button>
-      <button class="tool-tab" data-tool-tab="elements" role="tab" type="button"><svg class="icon"><use href="#i-shapes"/></svg><span>요소</span></button>
-      <button class="tool-tab" data-tool-tab="background" role="tab" type="button"><svg class="icon"><use href="#i-crop"/></svg><span>배경</span></button>
-      <button class="tool-tab" data-tool-tab="export" role="tab" type="button"><svg class="icon"><use href="#i-save"/></svg><span>저장</span></button>
+      <button class="tool-tab tool-tab-text" data-tool-tab="text" role="tab" type="button"><svg class="icon" width="20" height="20"><use href="#i-text"/></svg><span>문장</span></button>
+      <button class="tool-tab active" data-tool-tab="templates" role="tab" type="button"><svg class="icon" width="20" height="20"><use href="#i-template"/></svg><span>템플릿</span></button>
+      <button class="tool-tab" data-tool-tab="regions" role="tab" type="button"><svg class="icon" width="20" height="20"><use href="#i-regions"/></svg><span>영역</span></button>
+      <button class="tool-tab" data-tool-tab="elements" role="tab" type="button"><svg class="icon" width="20" height="20"><use href="#i-shapes"/></svg><span>요소</span></button>
+      <button class="tool-tab" data-tool-tab="background" role="tab" type="button"><svg class="icon" width="20" height="20"><use href="#i-crop"/></svg><span>배경</span></button>
+      <button class="tool-tab" data-tool-tab="export" role="tab" type="button"><svg class="icon" width="20" height="20"><use href="#i-save"/></svg><span>저장</span></button>
     </nav>
 
     <section class="toolbox pane" aria-label="편집 설정">
       <div class="pane-scroll">
         <div class="tool-pane active" data-tool-pane="templates">
           <section class="palette-editor compact-palette-editor" aria-label="템플릿 색상">
-            <h3 class="group-title"><svg class="icon"><use href="#i-palette"/></svg>색 조합</h3>
+            <h3 class="group-title"><svg class="icon" width="20" height="20"><use href="#i-palette"/></svg>색 조합</h3>
             <div class="compact-palette-strip">
               <div class="compact-palette-color" id="primaryPaletteCard">
                 <span class="compact-palette-label">주색</span>
@@ -171,14 +178,14 @@
                   <span>보조색 2</span>
                   <div id="paletteTertiaryEnabled" class="segmented-control compact" role="group"><button type="button" data-value="on">사용</button><button type="button" data-value="off">안 함</button></div>
                 </div>
-                <button id="paletteShuffleBtn" class="palette-shuffle-button" type="button" title="현재 사용하는 주색·보조색·흰색·검은색의 배치 위치를 무작위로 섞기"><svg class="icon"><use href="#i-shuffle"/></svg><span>색 배치 섞기</span></button>
+                <button id="paletteShuffleBtn" class="palette-shuffle-button" type="button" title="현재 사용하는 주색·보조색·흰색·검은색의 배치 위치를 무작위로 섞기"><svg class="icon" width="20" height="20"><use href="#i-shuffle"/></svg><span>색 배치 섞기</span></button>
               </div>
             </div>
             <p class="compact-palette-note">배경색은 연한 대지·배경 요소에만 사용합니다. 영역과 자동 글자는 켜 둔 주색·보조색·흰색·검은색 안에서 대비가 가장 큰 조합을 사용합니다.</p>
           </section>
           <div class="section-heading template-section-heading">
             <div>
-              <h2><svg class="icon"><use href="#i-template"/></svg>찌라시 템플릿</h2>
+              <h2><svg class="icon" width="20" height="20"><use href="#i-template"/></svg>찌라시 템플릿</h2>
               <p>템플릿을 바꿔도 쓴 문장은 그대로 옮겨집니다. 첫 카드는 빈 대지에서 직접 만드는 모드입니다.</p>
             </div>
           </div>
@@ -188,10 +195,10 @@
         <div class="tool-pane" data-tool-pane="regions">
           <div class="section-heading split-heading">
             <div>
-              <h2><svg class="icon"><use href="#i-regions"/></svg>글자 영역</h2>
+              <h2><svg class="icon" width="20" height="20"><use href="#i-regions"/></svg>글자 영역</h2>
               <p>배경에 들어간 도형은 모두 영역 요소입니다. 문장은 지정된 영역 밖으로 나가지 않습니다.</p>
             </div>
-            <button id="addRegionBtn" class="btn primary" type="button"><svg class="icon"><use href="#i-plus"/></svg>새 영역</button>
+            <button id="addRegionBtn" class="btn primary" type="button"><svg class="icon" width="20" height="20"><use href="#i-plus"/></svg>새 영역</button>
           </div>
           <div class="region-layout-toolbar">
             <div class="layout-spacing-grid">
@@ -200,8 +207,8 @@
               <label>세로 칸 간격 추가 <b id="regionGapYValue">0px</b><input id="regionGapY" type="range" min="0" max="100" step="1" value="0" /></label>
             </div>
             <div class="region-layout-actions">
-              <button id="reflowRegionsBtn" class="btn" type="button"><svg class="icon"><use href="#i-wand"/></svg>여백 다시 맞춤</button>
-              <button id="restoreAllRegionsBtn" class="btn" type="button"><svg class="icon"><use href="#i-reset"/></svg>전체 원위치</button>
+              <button id="reflowRegionsBtn" class="btn" type="button"><svg class="icon" width="20" height="20"><use href="#i-wand"/></svg>여백 다시 맞춤</button>
+              <button id="restoreAllRegionsBtn" class="btn" type="button"><svg class="icon" width="20" height="20"><use href="#i-reset"/></svg>전체 원위치</button>
             </div>
             <p class="microcopy">0px은 칸을 붙이는 값이 아니라 템플릿에 설계된 좁은 기본 간격입니다. 슬라이더는 그 기준에서 여백을 추가합니다.</p>
           </div>
@@ -214,8 +221,8 @@
               </div>
               <div class="selected-head-actions">
                 <span id="selectedRegionBadge">미리보기에서 선택</span>
-                <button id="restoreRegionLayoutBtn" class="btn small" type="button"><svg class="icon"><use href="#i-reset"/></svg>원위치</button>
-                <button id="toggleRegionTransformBtn" class="btn small" type="button"><svg class="icon"><use href="#i-move"/></svg>위치 편집</button>
+                <button id="restoreRegionLayoutBtn" class="btn small" type="button"><svg class="icon" width="20" height="20"><use href="#i-reset"/></svg>원위치</button>
+                <button id="toggleRegionTransformBtn" class="btn small" type="button"><svg class="icon" width="20" height="20"><use href="#i-move"/></svg>위치 편집</button>
               </div>
             </div>
             <p class="gesture-hint">미리보기에서 더블클릭(휴대폰은 길게 누르기)하면 위치·크기 손잡이가 열립니다.</p>
@@ -277,27 +284,27 @@
               </div>
             </div>
             <p class="effect-rule-note"><b>평면 그림자</b>는 번짐 없는 단색 복사본, <b>단색 입체</b>는 그림자 없는 한 색 옆면입니다.</p>
-            <button id="deleteRegionBtn" class="btn danger block" type="button"><svg class="icon"><use href="#i-trash"/></svg>선택 영역 삭제</button>
+            <button id="deleteRegionBtn" class="btn danger block" type="button"><svg class="icon" width="20" height="20"><use href="#i-trash"/></svg>선택 영역 삭제</button>
           </div>
         </div>
 
         <div class="tool-pane" data-tool-pane="elements">
           <div class="section-heading">
             <div>
-              <h2><svg class="icon"><use href="#i-shapes"/></svg>요소·사진</h2>
+              <h2><svg class="icon" width="20" height="20"><use href="#i-shapes"/></svg>요소·사진</h2>
               <p>도형·띠·사진을 추가합니다. 투명 여백은 자동 제거되고, 이 탭에서는 글자 대신 요소만 선택됩니다.</p>
             </div>
           </div>
           <div class="element-buttons">
-            <button class="tile" type="button" data-add-shape="rect"><svg class="icon"><use href="#i-rect"/></svg><span>사각형</span></button>
-            <button class="tile" type="button" data-add-band="canvas"><svg class="icon"><use href="#i-band"/></svg><span>전체 띠</span></button>
-            <button class="tile" type="button" data-add-band="region"><svg class="icon"><use href="#i-band-region"/></svg><span>영역 띠</span></button>
-            <button class="tile" type="button" data-add-shape="circle"><svg class="icon"><use href="#i-circle"/></svg><span>원형</span></button>
-            <button class="tile" type="button" data-add-shape="heart"><svg class="icon"><use href="#i-heart"/></svg><span>하트</span></button>
-            <button class="tile" type="button" data-add-shape="burst"><svg class="icon"><use href="#i-burst"/></svg><span>뾰족 말풍선</span></button>
-            <button class="tile" type="button" data-add-shape="triangle"><svg class="icon"><use href="#i-triangle"/></svg><span>삼각형</span></button>
-            <button class="tile" type="button" data-add-shape="cloud"><svg class="icon"><use href="#i-cloud"/></svg><span>구름</span></button>
-            <button id="addPhotoBtn" class="tile tile-primary" type="button"><svg class="icon"><use href="#i-image"/></svg><span>사진 넣기</span></button>
+            <button class="tile" type="button" data-add-shape="rect"><svg class="icon" width="20" height="20"><use href="#i-rect"/></svg><span>사각형</span></button>
+            <button class="tile" type="button" data-add-band="canvas"><svg class="icon" width="20" height="20"><use href="#i-band"/></svg><span>전체 띠</span></button>
+            <button class="tile" type="button" data-add-band="region"><svg class="icon" width="20" height="20"><use href="#i-band-region"/></svg><span>영역 띠</span></button>
+            <button class="tile" type="button" data-add-shape="circle"><svg class="icon" width="20" height="20"><use href="#i-circle"/></svg><span>원형</span></button>
+            <button class="tile" type="button" data-add-shape="heart"><svg class="icon" width="20" height="20"><use href="#i-heart"/></svg><span>하트</span></button>
+            <button class="tile" type="button" data-add-shape="burst"><svg class="icon" width="20" height="20"><use href="#i-burst"/></svg><span>뾰족 말풍선</span></button>
+            <button class="tile" type="button" data-add-shape="triangle"><svg class="icon" width="20" height="20"><use href="#i-triangle"/></svg><span>삼각형</span></button>
+            <button class="tile" type="button" data-add-shape="cloud"><svg class="icon" width="20" height="20"><use href="#i-cloud"/></svg><span>구름</span></button>
+            <button id="addPhotoBtn" class="tile tile-primary" type="button"><svg class="icon" width="20" height="20"><use href="#i-image"/></svg><span>사진 넣기</span></button>
             <input id="photoInput" type="file" accept="image/*" hidden />
           </div>
 
@@ -309,7 +316,7 @@
               </div>
               <div class="selected-head-actions">
                 <span id="selectedElementBadge">미리보기에서 선택</span>
-                <button id="toggleElementTransformBtn" class="btn small" type="button"><svg class="icon"><use href="#i-move"/></svg>위치 편집</button>
+                <button id="toggleElementTransformBtn" class="btn small" type="button"><svg class="icon" width="20" height="20"><use href="#i-move"/></svg>위치 편집</button>
               </div>
             </div>
             <p class="gesture-hint">미리보기에서 더블클릭(휴대폰은 길게 누르기)하면 위치·크기 손잡이가 열립니다.</p>
@@ -387,19 +394,19 @@
                 <small class="microcopy">사진 크기 변경은 자르지 않고 원본 비율로만 확대·축소됩니다.</small>
               </div>
             </div>
-            <button id="deleteElementBtn" class="btn danger block" type="button"><svg class="icon"><use href="#i-trash"/></svg>선택 요소 삭제</button>
+            <button id="deleteElementBtn" class="btn danger block" type="button"><svg class="icon" width="20" height="20"><use href="#i-trash"/></svg>선택 요소 삭제</button>
           </div>
         </div>
 
         <div class="tool-pane" data-tool-pane="background">
           <div class="section-heading">
             <div>
-              <h2><svg class="icon"><use href="#i-crop"/></svg>배경·재단</h2>
+              <h2><svg class="icon" width="20" height="20"><use href="#i-crop"/></svg>배경·재단</h2>
               <p>템플릿은 단색으로 적용되며, 필요할 때만 이곳에서 그라데이션·패턴을 직접 켤 수 있습니다.</p>
             </div>
           </div>
           <div class="artboard-card">
-            <h3 class="group-title"><svg class="icon"><use href="#i-ruler"/></svg>대지 크기</h3>
+            <h3 class="group-title"><svg class="icon" width="20" height="20"><use href="#i-ruler"/></svg>대지 크기</h3>
             <div class="field-grid three">
               <label>규격
                 <select id="artboardPreset">
@@ -420,7 +427,7 @@
               <label>배경 방식<select id="backgroundMode"><option value="solid">단색</option><option value="gradient">그라데이션</option><option value="pattern">패턴</option><option value="gradientPattern">그라데이션 + 패턴</option></select></label>
             </div>
           </div>
-          <h3 class="group-title"><svg class="icon"><use href="#i-drop"/></svg>배경 무늬</h3>
+          <h3 class="group-title"><svg class="icon" width="20" height="20"><use href="#i-drop"/></svg>배경 무늬</h3>
           <div id="gradientOptions" class="field-grid three conditional-section">
             <div><span class="field-label">배경 1</span><div id="backgroundColor1Field" class="color-field-host"></div></div>
             <div><span class="field-label">배경 2</span><div id="backgroundColor2Field" class="color-field-host"></div></div>
@@ -440,7 +447,7 @@
             <div><span class="field-label">패턴 색</span><div id="patternColorField" class="color-field-host"></div></div>
             <label>패턴 크기 <b id="patternScaleValue">48</b><input id="patternScale" type="range" min="12" max="180" step="1" /></label>
           </div>
-          <h3 class="group-title"><svg class="icon"><use href="#i-frame"/></svg>테두리</h3>
+          <h3 class="group-title"><svg class="icon" width="20" height="20"><use href="#i-frame"/></svg>테두리</h3>
           <div class="segmented-field border-toggle-field">
             <span class="field-label">찌라시 테두리</span>
             <div id="posterBorderEnabled" class="segmented-control" role="group" aria-label="찌라시 테두리">
@@ -458,14 +465,14 @@
         <div class="tool-pane" data-tool-pane="export">
           <div class="section-heading">
             <div>
-              <h2><svg class="icon"><use href="#i-save"/></svg>저장</h2>
+              <h2><svg class="icon" width="20" height="20"><use href="#i-save"/></svg>저장</h2>
               <p>선택 표시와 영역 안내선은 빼고, 재단여백까지 포함한 전체 대지를 저장합니다. PNG는 투명 배경을 유지하고 JPG는 흰 바탕으로 저장합니다.</p>
             </div>
           </div>
           <label>JPG 품질 <b id="jpgQualityValue">92%</b><input id="jpgQuality" type="range" min="50" max="100" step="1" value="92" /></label>
           <div class="field-grid two export-buttons">
-            <button id="exportPngBtn2" class="btn" type="button"><svg class="icon"><use href="#i-download"/></svg>PNG 저장</button>
-            <button id="exportJpgBtn2" class="btn primary" type="button"><svg class="icon"><use href="#i-download"/></svg>JPG 저장</button>
+            <button id="exportPngBtn2" class="btn" type="button"><svg class="icon" width="20" height="20"><use href="#i-download"/></svg>PNG 저장</button>
+            <button id="exportJpgBtn2" class="btn primary" type="button"><svg class="icon" width="20" height="20"><use href="#i-download"/></svg>JPG 저장</button>
           </div>
         </div>
       </div>
@@ -477,7 +484,7 @@
       <div>
                 <h2>유니코드 찾아보기</h2>
       </div>
-      <button id="unicodeCloseBtn" class="ib" type="button" aria-label="닫기"><svg class="icon"><use href="#i-close"/></svg></button>
+      <button id="unicodeCloseBtn" class="ib" type="button" aria-label="닫기"><svg class="icon" width="20" height="20"><use href="#i-close"/></svg></button>
     </div>
     <div class="unicode-tools">
       <input id="unicodeSearch" type="search" placeholder="기호 또는 분류 검색: 별, 전화, 화살표…" />
@@ -492,6 +499,6 @@
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <script>document.write('<script src="app.js' + window.JJIRASI_ASSET_QUERY + '"><\/script>');</script>
 </body>
 </html>
