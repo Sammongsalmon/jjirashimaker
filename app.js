@@ -5246,7 +5246,7 @@
   const SPLIT_SPECS={
     text:{scope:"pc",key:"textW",cssVar:"--text-w",axis:"x",sign:1,min:260,max:(app)=>Math.min(560,app.clientWidth*.34)},
     tools:{scope:"pc",key:"toolsW",cssVar:"--tools-w",axis:"x",sign:-1,min:320,max:(app)=>Math.min(720,app.clientWidth*(isCompactLayout()?.58:.46))},
-    preview:{scope:"mobile",key:"previewH",cssVar:"--preview-h",axis:"y",sign:1,min:140,max:()=>window.innerHeight*.72}
+    preview:{scope:"mobile",key:"previewH",cssVar:"--preview-h",axis:"y",sign:1,min:140,max:(app)=>app.clientHeight*.72}
   };
 
   function readLayoutPrefs(){
