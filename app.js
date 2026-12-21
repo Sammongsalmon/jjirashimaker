@@ -265,12 +265,14 @@
     tag: { fontFamily:"dotum", fontSize:34, align:"center", bold:true, italic:false, lineHeight:.92, scaleX:1.02, letterSpacing:-1, effect:"none", outlineWidth:2, colorMode:"auto", gap:2 },
     micro: { fontFamily:"dotum", fontSize:25, align:"center", bold:true, italic:false, lineHeight:.98, scaleX:.94, letterSpacing:-1, effect:"none", outlineWidth:1, colorMode:"auto", gap:2 }
   };
+  /* 영역·요소 상자의 최소 크기. 구분선처럼 얇은 선도 만들 수 있게 작게 둡니다(사진은 따로 20px). */
+  const MIN_BOX_SIZE = 2;
   const STATIC_NUMERIC_SPECS = {
     regionGapReduction: { min: 0, max: 72, step: 1, reset: () => globalNumericDefaults.regionGapReduction },
     regionX: { min: -1600, max: 3200, step: 1, reset: () => itemNumericDefault("region", "x", 0) },
     regionY: { min: -1600, max: 3200, step: 1, reset: () => itemNumericDefault("region", "y", 0) },
-    regionW: { min: 20, max: 3200, step: 1, reset: () => itemNumericDefault("region", "w", 720) },
-    regionH: { min: 20, max: 3200, step: 1, reset: () => itemNumericDefault("region", "h", 320) },
+    regionW: { min: MIN_BOX_SIZE, max: 3200, step: 1, reset: () => itemNumericDefault("region", "w", 720) },
+    regionH: { min: MIN_BOX_SIZE, max: 3200, step: 1, reset: () => itemNumericDefault("region", "h", 320) },
     regionRadius: { min: 0, max: 240, step: 1, reset: () => itemNumericDefault("region", "radius", 0) },
     regionPadding: { min: 0, max: 180, step: 1, reset: () => itemNumericDefault("region", "padding", 24) },
     regionStrokeWidth: { min: 0, max: 80, step: 1, reset: () => itemNumericDefault("region", "strokeWidth", 0) },
@@ -279,8 +281,8 @@
     regionScale: { min: 20, max: 300, step: 1, reset: () => 100 },
     elementX: { min: -1600, max: 3200, step: 1, reset: () => itemNumericDefault("element", "x", 0) },
     elementY: { min: -1600, max: 3200, step: 1, reset: () => itemNumericDefault("element", "y", 0) },
-    elementW: { min: 20, max: 3200, step: 1, reset: () => itemNumericDefault("element", "w", 360) },
-    elementH: { min: 20, max: 3200, step: 1, reset: () => itemNumericDefault("element", "h", 240) },
+    elementW: { min: MIN_BOX_SIZE, max: 3200, step: 1, reset: () => itemNumericDefault("element", "w", 360) },
+    elementH: { min: MIN_BOX_SIZE, max: 3200, step: 1, reset: () => itemNumericDefault("element", "h", 240) },
     bandPosition: { min: 0, max: 100, step: 1, reset: () => itemNumericDefault("element", "bandPosition", 50) },
     elementStrokeWidth: { min: 0, max: 80, step: 1, reset: () => itemNumericDefault("element", "strokeWidth", 0) },
     elementRadius: { min: 0, max: 240, step: 1, reset: () => itemNumericDefault("element", "radius", 0) },
@@ -924,8 +926,8 @@
       region.layoutBase = {
         x: Number(region.x) || 0,
         y: Number(region.y) || 0,
-        w: Math.max(20, Number(region.w) || 20),
-        h: Math.max(20, Number(region.h) || 20)
+        w: Math.max(MIN_BOX_SIZE, Number(region.w) || 20),
+        h: Math.max(MIN_BOX_SIZE, Number(region.h) || 20)
       };
     }
     if (typeof region.layoutDetached !== "boolean") region.layoutDetached = false;
@@ -1353,7 +1355,7 @@
         G("큰 제목",.015,.025,.355,.255,{fillNone:true,padding:0,emphasis:2.2,textPreset:"hero",textRoles:["headline"],textStyle:memeWhite}),
         G("속보 표식",.040,.305,.305,.390,{shape:"burst",fillRole:"white",padding:34,textPreset:"badge",textRoles:["tag"],textStyle:{fontFamily:"chosunKg",fontScale:1.7,lineHeight:.8,colorRole:"black",effect:"none",outlineWidth:0}}),
         G("수치",.015,.720,.355,.255,{fillNone:true,padding:0,emphasis:2.2,textPreset:"hero",textRoles:["tag"],textStyle:memeWhite}),
-        G("구분선",.388,.050,.006,.900,{fillRole:"white",acceptText:false}),
+        G("구분선",.3918,.050,.0075,.900,{fillRole:"white",acceptText:false}),
         G("기관 안내",.415,.040,.565,.095,{fillRole:"white",radius:40,padding:6,textPreset:"microCenter",textRoles:["micro"],textStyle:{colorRole:"primary",fontScale:1.12}}),
         G("핵심 목록",.415,.160,.565,.315,{fillNone:true,padding:4,textPreset:"bulletDense",textRoles:["bullet"],textStyle:{fontFamily:"chosunKg",fontScale:1.25,lineHeight:.95,colorRole:"white",effect:"outline",outlineWidth:3,effectColorRole:"secondary",prefixEnabled:false}}),
         G("짧은 강조",.415,.495,.565,.200,{fillNone:true,padding:0,emphasis:1.6,textPreset:"heroOutline",textRoles:["callout"],textStyle:{fontFamily:"chosunKg",fontScale:1.5,lineHeight:.82,colorRole:"white",effect:"outline",outlineWidth:4,effectColorRole:"secondary"}}),
@@ -1442,7 +1444,7 @@
     const extraX=clamp(Number(state.regionGapX)||0,0,100),extraY=clamp(Number(state.regionGapY)||0,0,100);
     if(!region.touchX){x+=extraX/2;w-=extraX;}
     if(!region.touchY){y+=extraY/2;h-=extraY;}
-    return {x,y,w:Math.max(20,w),h:Math.max(20,h)};
+    return {x,y,w:Math.max(MIN_BOX_SIZE,w),h:Math.max(MIN_BOX_SIZE,h)};
   }
 
   function reflowRegions({ preserveManual = true, adaptText = true } = {}) {
@@ -1458,7 +1460,7 @@
       region.layoutBase={x:Math.round(base.x),y:Math.round(base.y),w:Math.round(base.w),h:Math.round(base.h)};
       const d=preserveManual&&region.layoutDetached&&region.layoutManualDelta?region.layoutManualDelta:{x:0,y:0,w:0,h:0};
       region.x=Math.round(base.x+(Number(d.x)||0));region.y=Math.round(base.y+(Number(d.y)||0));
-      region.w=Math.max(20,Math.round(base.w+(Number(d.w)||0)));region.h=Math.max(20,Math.round(base.h+(Number(d.h)||0)));
+      region.w=Math.max(MIN_BOX_SIZE,Math.round(base.w+(Number(d.w)||0)));region.h=Math.max(MIN_BOX_SIZE,Math.round(base.h+(Number(d.h)||0)));
       const scale=Math.min(W/1440,H/800);region.radius=Math.round((Number(region.baseRadius??region.radius)||0)*clamp(scale,.65,1.5));region.padding=Math.round((Number(region.basePadding??region.padding)||0)*clamp(scale,.65,1.5));region.textVAlign="center";
     });
     if(adaptText)adaptRegionsToText();
@@ -3491,7 +3493,7 @@
     const scale=clamp(Number(percent)||100,20,300)/100;
     const geometry=kind==="element"?elementGeometry(item):item;
     const centerX=geometry.x+geometry.w/2,centerY=geometry.y+geometry.h/2;
-    const nextW=Math.max(20,base.w*scale),nextH=Math.max(kind==="element"&&item.shape==="line"?2:20,base.h*scale);
+    const nextW=Math.max(MIN_BOX_SIZE,base.w*scale),nextH=Math.max(MIN_BOX_SIZE,base.h*scale);
     if(kind==="element"&&item.type==="band")return;
     item.w=nextW;item.h=nextH;
     item.x=centerX-nextW/2;item.y=centerY-nextH/2;
@@ -3622,8 +3624,8 @@
     }
     if(drag.kind==="element"&&source.type==="band"){
       const north=drag.handle==="nw"||drag.handle==="ne";
-      if(source.bandScope==="region")source.h=clamp(drag.orig.h+(north?-dy*2:dy*2),18,H);
-      else if(north){source.y=drag.orig.y+dy;source.h=clamp(drag.orig.h-dy,18,H);}else source.h=clamp(drag.orig.h+dy,18,H);
+      if(source.bandScope==="region")source.h=clamp(drag.orig.h+(north?-dy*2:dy*2),MIN_BOX_SIZE,H);
+      else if(north){source.y=drag.orig.y+dy;source.h=clamp(drag.orig.h-dy,MIN_BOX_SIZE,H);}else source.h=clamp(drag.orig.h+dy,MIN_BOX_SIZE,H);
       return;
     }
     const original=drag.geometry,center={x:original.x+original.w/2,y:original.y+original.h/2};
@@ -3631,7 +3633,7 @@
     const opposite={nw:{x:original.x+original.w,y:original.y+original.h},ne:{x:original.x,y:original.y+original.h},se:{x:original.x,y:original.y},sw:{x:original.x+original.w,y:original.y}}[drag.handle];
     if(!opposite)return;
     let x=Math.min(local.x,opposite.x),y=Math.min(local.y,opposite.y),w=Math.abs(local.x-opposite.x),h=Math.abs(local.y-opposite.y);
-    const minW=source.shape==="line"?40:32,minH=source.shape==="line"?2:26;
+    const minW=source.shape==="line"?40:MIN_BOX_SIZE,minH=MIN_BOX_SIZE;
     if(w<minW){if(local.x<opposite.x)x=opposite.x-minW;w=minW;}if(h<minH){if(local.y<opposite.y)y=opposite.y-minH;h=minH;}
     ({x,y}=anchorRotatedResize(x,y,w,h,opposite,center,original.rotation));
     const constrained=constrainRectToArtboard(x,y,w,h,W,H,.05);
@@ -5546,7 +5548,7 @@
       if (!region) return;
       const key = { regionX: "x", regionY: "y", regionW: "w", regionH: "h" }[id];
       region[key] = value;
-      if (key === "w" || key === "h") region[key] = Math.max(20, region[key]);
+      if (key === "w" || key === "h") region[key] = Math.max(MIN_BOX_SIZE, region[key]);
       ensureRegionLayoutBase(region);
       captureRegionManualDelta(region, state.regionGapReduction);
       renderRegionList();
@@ -5616,7 +5618,7 @@
       const element = selectedElement();
       if (!element) return;
       if (element.type === "band") {
-        if (key === "h") element.h = Math.max(18, value);
+        if (key === "h") element.h = Math.max(MIN_BOX_SIZE, value);
         else if (key === "y" && element.bandScope === "canvas") element.y = value;
       } else {
         if(element.type==="image"&&(key==="w"||key==="h")){
@@ -5625,7 +5627,7 @@
           else{element.h=Math.max(20,value);element.w=Math.max(20,element.h*ratio);}
         }else{
           element[key]=value;
-          if(key==="w"||key==="h")element[key]=Math.max(20,element[key]);
+          if(key==="w"||key==="h")element[key]=Math.max(MIN_BOX_SIZE,element[key]);
         }
         if (element.type === "image") {
           const { trimW, trimH } = dimensions();

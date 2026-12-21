@@ -10,7 +10,7 @@
   <script>
     /* 배포할 때마다 숫자를 올리면 브라우저가 예전 styles.css·app.js를 다시 쓰지 않습니다.
        앱(file://)에서는 붙이지 않습니다. */
-    window.JJIRASI_ASSET_VERSION = "29.2";
+    window.JJIRASI_ASSET_VERSION = "29.3";
     window.JJIRASI_ASSET_QUERY = /^https?:$/.test(location.protocol) ? "?v=" + window.JJIRASI_ASSET_VERSION : "";
     document.write('<link rel="stylesheet" href="styles.css' + window.JJIRASI_ASSET_QUERY + '" />');
   </script>
@@ -231,8 +231,8 @@
               <div class="field-grid two numeric-grid">
                 <label>X<input id="regionX" type="number" min="-1600" max="3200" step="1" /></label>
                 <label>Y<input id="regionY" type="number" min="-1600" max="3200" step="1" /></label>
-                <label>가로<input id="regionW" type="number" min="20" max="3200" step="1" /></label>
-                <label>세로<input id="regionH" type="number" min="20" max="3200" step="1" /></label>
+                <label>가로<input id="regionW" type="number" min="2" max="3200" step="1" /></label>
+                <label>세로<input id="regionH" type="number" min="2" max="3200" step="1" /></label>
                 <label class="uniform-scale-field">비율 크기<input id="regionScale" type="number" min="20" max="300" step="1" value="100" /></label>
               </div>
             </details>
@@ -325,8 +325,8 @@
               <div class="field-grid two numeric-grid">
                 <label>X<input id="elementX" type="number" min="-1600" max="3200" step="1" /></label>
                 <label>Y<input id="elementY" type="number" min="-1600" max="3200" step="1" /></label>
-                <label>가로<input id="elementW" type="number" min="20" max="3200" step="1" /></label>
-                <label>세로<input id="elementH" type="number" min="20" max="3200" step="1" /></label>
+                <label>가로<input id="elementW" type="number" min="2" max="3200" step="1" /></label>
+                <label>세로<input id="elementH" type="number" min="2" max="3200" step="1" /></label>
                 <label class="uniform-scale-field">비율 크기<input id="elementScale" type="number" min="20" max="300" step="1" value="100" /></label>
               </div>
             </details>
